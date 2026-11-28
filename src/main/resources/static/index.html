@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For You Recommender</title>
+  <meta name="description" content="Personalised For You feed with a time-decayed interest model, embedding centroids and diversity-aware rows.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark">F</span> For You</div>
+    <span class="badge">Recommender POC</span>
+    <div class="spacer"></div>
+    <a class="gh" href="https://github.com/anshulsonone/foryou-recommender" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="btn ghost theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">From InfoRead's home feed</span>
+    <h1>A feed that learns <span class="grad">what you're into now.</span></h1>
+    <p class="lead">Every click, read, like and share feeds a time-decayed topic model and an embedding centroid. The page is
+      assembled as labelled rows, each with its own ranking signal, and no article ever appears twice.
+      <b>Try it:</b> like, read or hide cards and watch the profile and rows re-rank.</p>
+  </section>
+
+  <div class="personas" id="personas"></div>
+
+  <div class="layout">
+    <aside class="side">
+      <section class="card">
+        <div class="card-h"><h3>Interest profile</h3><span class="spacer"></span><button class="btn sm ghost" id="resetBtn">Reset</button></div>
+        <div class="card-b">
+          <div id="interests"></div>
+          <p class="formula">score += weight × completion × e<sup>−0.1·days</sup><br>
+            <span class="faint">click 1 · read 2 · finish 3 · like/save 4 · share 5</span></p>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-h"><h3>Embedding space</h3><span class="sub">PCA of 48-d vectors</span></div>
+        <div class="card-b"><div id="map"></div><div class="maplegend" id="mapLegend"></div></div>
+      </section>
+      <section class="card">
+        <div class="card-h"><h3>Recent activity</h3></div>
+        <div class="card-b" id="activity"></div>
+      </section>
+    </aside>
+
+    <section class="feed" id="feed"></section>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<footer class="foot wrap">Synthetic catalogue and embeddings for the demo · Built by Anshul Sonone</footer>
+<script src="app.js"></script>
+</body>
+</html>
